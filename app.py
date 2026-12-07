@@ -365,7 +365,7 @@ def deportes():
 
 
 # DETALLE DE UN DEPORTE
-@app.route('/deporte/<nombre>')
+@app.route('/deporte/<path:nombre>')
 @login_required
 def detalle_deporte(nombre):
     deporte_oficial = DEPORTES_MAP.get(normalizar_texto(nombre))
@@ -386,7 +386,7 @@ def detalle_deporte(nombre):
 
 
 # INSCRIBIRSE A UN DEPORTE (GUARDA EN LA TABLA DEL DEPORTE Y ACTUALIZA PERFIL)
-@app.route('/deporte/<nombre>/inscribirse', methods=['POST'])
+@app.route('/deporte/<path:nombre>/inscribirse', methods=['POST'])
 @login_required
 def inscribir_deporte(nombre):
     deporte_oficial = DEPORTES_MAP.get(normalizar_texto(nombre))
@@ -423,7 +423,7 @@ def inscribir_deporte(nombre):
 
 
 # CANCELAR O BORRAR SUSCRIPCION A UN DEPORTE
-@app.route('/deporte/<nombre>/cancelar', methods=['POST'])
+@app.route('/deporte/<path:nombre>/cancelar', methods=['POST'])
 @login_required
 def cancelar_inscripcion(nombre):
     deporte_oficial = DEPORTES_MAP.get(normalizar_texto(nombre))
@@ -459,7 +459,7 @@ def cancelar_inscripcion(nombre):
 
 
 # VER INSCRITOS POR DEPORTE (SOLO ADMIN)
-@app.route('/admin/inscripciones/<nombre>')
+@app.route('/admin/inscripciones/<path:nombre>')
 @admin_required
 def ver_inscripciones_deporte(nombre):
     deporte_oficial = DEPORTES_MAP.get(normalizar_texto(nombre))
