@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="contenedor contenedor-deportes">
+    <h1>🏅 Disciplinas Deportivas</h1>
+    <p style="text-align: center;">Conoce las actividades disponibles divididas por sector.</p>
+
+    <div class="sector-deportes">
+        <h2 class="titulo-sector">🥇 Olímpicas</h2>
+        <div class="grid-botones-deportes">
+            <a href="{{ url_for('detalle_deporte', nombre='Box') }}" class="boton-deporte">🥊 Box</a>
+            <a href="{{ url_for('detalle_deporte', nombre='Karate') }}" class="boton-deporte">🥋 Karate</a>
+            <a href="{{ url_for('detalle_deporte', nombre='Futbol') }}" class="boton-deporte">⚽ Fútbol</a>
+            <a href="{{ url_for('detalle_deporte', nombre='Voleibol') }}" class="boton-deporte">🏐 Voleibol</a>
+            <a href="{{ url_for('detalle_deporte', nombre='Atletismo') }}" class="boton-deporte">🏃 Atletismo</a>
+            <a href="{{ url_for('detalle_deporte', nombre='Taekwondo') }}" class="boton-deporte">🥋 Taekwondo</a>
+            <a href="{{ url_for('detalle_deporte', nombre='Básquetbol') }}" class="boton-deporte">🏀 Básquetbol</a>
+            <a href="{{ url_for('detalle_deporte', nombre='Gimnasia artística') }}" class="boton-deporte">🤸 Gimnasia artística</a>
+            <a href="{{ url_for('detalle_deporte', nombre='Luchas asociadas') }}" class="boton-deporte">🤼 Luchas asociadas</a>
+            <a href="{{ url_for('detalle_deporte', nombre='Básquetbol en silla de ruedas') }}" class="boton-deporte">♿ Básquetbol en silla de ruedas</a>
+        </div>
+    </div>
+
+    <div class="sector-deportes">
+        <h2 class="titulo-sector">🎯 Recreativas</h2>
+        <div class="grid-botones-deportes">
+            <a href="{{ url_for('detalle_deporte', nombre='Judo') }}" class="boton-deporte">🥋 Judo</a>
+            <a href="{{ url_for('detalle_deporte', nombre='Sanda') }}" class="boton-deporte">🥊 Sanda</a>
+            <a href="{{ url_for('detalle_deporte', nombre='Baile fitness') }}" class="boton-deporte">💃 Baile fitness</a>
+            <a href="{{ url_for('detalle_deporte', nombre='Taichi / Wushu') }}" class="boton-deporte">🧘 Taichi / Wushu</a>
+            <a href="{{ url_for('detalle_deporte', nombre='Tocho bandera') }}" class="boton-deporte">🏈 Tocho bandera</a>
+            <a href="{{ url_for('detalle_deporte', nombre='Pelota vasca (frontón)') }}" class="boton-deporte">🥎 Pelota vasca (frontón)</a>
+            <a href="{{ url_for('detalle_deporte', nombre='Lima lama / Kick boxing') }}" class="boton-deporte">🥊 Lima lama / Kick boxing</a>
+        </div>
+    </div>
+
+    <div class="sector-deportes">
+        <h2 class="titulo-sector">🏊 Disciplinas Acuáticas</h2>
+        <div class="grid-botones-deportes">
+            <a href="{{ url_for('detalle_deporte', nombre='Natación convencional') }}" class="boton-deporte">🏊 Natación convencional</a>
+            <a href="{{ url_for('detalle_deporte', nombre='Natación artística') }}" class="boton-deporte">🧜‍♀️ Natación artística</a>
+            <a href="{{ url_for('detalle_deporte', nombre='Matronatación') }}" class="boton-deporte">👶 Matronatación</a>
+            <a href="{{ url_for('detalle_deporte', nombre='Water polo') }}" class="boton-deporte">🤽 Water polo</a>
+        </div>
+    </div>
+
+    <div class="enlace">
+        <a href="{{ url_for('menu') }}">← Volver al menú principal</a>
+    </div>
+</div>
+
+{% endblock %}

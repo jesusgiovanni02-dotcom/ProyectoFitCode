@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="contenedor perfil perfil-vista">
+
+    <div class="foto-contenedor">
+
+        {% if current_user.foto %}
+
+            <img class="foto-perfil"
+                 src="{{ url_for('static', filename='uploads/perfiles/' + current_user.foto) }}"
+                 alt="Fotografía de perfil">
+
+        {% else %}
+
+            <div class="sin-foto">👤</div>
+
+        {% endif %}
+
+        <form action="{{ url_for('actualizar_foto') }}"
+              method="POST"
+              enctype="multipart/form-data"
+              id="form-foto">
+
+            <label for="nueva-foto" class="editar-foto">
+                ✏️
+            </label>
+
+            <input type="file"
+                   name="foto"
+                   id="nueva-foto"
+                   accept="image/png,image/jpeg,image/webp"
+                   hidden
+                   required
+                   onchange="document.getElementById('form-foto').submit()">
+
+        </form>
+
+    </div>
+
+    <div class="informacion-perfil">
+
+        <h1>Mi perfil</h1>
+
+        <div class="datos-usuario">
+
+            <p><strong>Nombre:</strong> {{ current_user.nombre }}</p>
+
+            <p><strong>Correo electrónico:</strong> {{ current_user.correo }}</p>
+
+            <p><strong>Edad:</strong> {{ current_user.edad }} años</p>
+
+            <p><strong>Peso:</strong> {{ current_user.peso }} kg</p>
+
+            <p><strong>Altura:</strong> {{ current_user.altura }} cm</p>
+
+            <p><strong>Deporte:</strong> {{ current_user.deporte }}</p>
+
+            <div class="deportes-inscritos-perfil">
+                <p><strong>Deportes en los que estás inscrito:</strong></p>
+                {% if deportes_inscritos %}
+                    <ul class="lista-inscritos">
+                        {% for dep in deportes_inscritos %}
+                            <li>
+                                <a href="{{ url_for('detalle_deporte', nombre=dep) }}">
+                                    {{ dep }}
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="sin-inscripciones">Aún no te has inscrito a ningún deporte desde la sección de deportes.</p>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <a href="{{ url_for('menu') }}" class="boton">
+            Regresar al menú
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

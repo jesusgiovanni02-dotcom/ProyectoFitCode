@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<section class="bienvenida">
+    <div class="apartado-logo">
+        <img src="{{ url_for('static', filename='img/logo_fitcode.jpg') }}" alt="Logotipo Fit Code" class="logo-principal">
+        <div class="logo-texto-grande">
+            <span class="fit">FIT</span><span class="code-icon">&lt;/&gt;</span><span class="code">CODE</span>
+        </div>
+        <p class="eslogan">MENTE SANA / CUERPO FUERTE / CÓDIGO ACTIVO</p>
+    </div>
+
+    {% if current_user.is_authenticated %}
+        <div class="sesion-activa">
+            <h1>¡Bienvenido de nuevo, {{ current_user.nombre }}!</h1>
+
+            <p>
+                Tu sesión ya está activa en el Deportivo Tepalcates.
+                Continúa a tu menú principal o explora las disciplinas disponibles.
+            </p>
+
+            <div class="botones">
+                <a href="{{ url_for('menu') }}" class="boton">
+                    Ir al menú principal
+                </a>
+
+                <a href="{{ url_for('deportes') }}" class="boton secundario">
+                    Ver deportes
+                </a>
+            </div>
+        </div>
+    {% else %}
+        <h1>Bienvenido al Deportivo Tepalcates</h1>
+
+        <p>
+            Un espacio para practicar deportes,
+            mejorar tus habilidades y mantenerte activo.
+        </p>
+
+        <div class="botones">
+            <a href="{{ url_for('registro') }}" class="boton">
+                Crear cuenta
+            </a>
+
+            <a href="{{ url_for('login') }}" class="boton secundario">
+                Iniciar sesión
+            </a>
+        </div>
+    {% endif %}
+</section>
+
+{% endblock %}

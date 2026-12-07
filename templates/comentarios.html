@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="contenedor contenedor-comentarios">
+    <h1>💬 Comentarios y Sugerencias</h1>
+    <p style="text-align: center;">Comparte tu opinión sobre las instalaciones y actividades del deportivo.</p>
+
+    <form method="POST" action="{{ url_for('comentarios') }}">
+        <label for="contenido">Escribe tu comentario como <strong>{{ current_user.nombre }}</strong>:</label>
+        <textarea id="contenido" name="contenido" rows="3" placeholder="Escribe aquí tu mensaje..." required></textarea>
+        <button type="submit">Publicar comentario</button>
+    </form>
+
+    <hr class="divisor">
+
+    <h2>Opiniones recientes ({{ comentarios|length }})</h2>
+
+    {% if comentarios %}
+        <div class="lista-comentarios">
+            {% for item in comentarios %}
+                <div class="tarjeta comentario-item">
+                    <div class="comentario-header">
+                        <div>
+                            <strong>👤 {{ item.usuario_nombre }}</strong>
+                            {% if item.usuario_rol == 'admin' %}
+                                <span class="badge-admin">🛡️ Admin</span>
+                            {% endif %}
+                        </div>
+                        <small>{{ item.fecha.strftime('%d/%m/%Y %H:%M') }}</small>
+                    </div>
+
+                    <p class="comentario-texto">{{ item.contenido }}</p>
+
+                    {% if current_user.rol == 'admin' %}
+                        <form method="POST" action="{{ url_for('eliminar_comentario', id=item.id) }}" class="form-eliminar"
+                              onsubmit="return confirm('¿Eliminar este comentario?');">
+                            <button type="submit" class="boton-eliminar">🗑️ Eliminar</button>
+                        </form>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p style="text-align: center; opacity: 0.8; margin-top: 20px;">Aún no hay comentarios. ¡Sé el primero en escribir uno!</p>
+    {% endif %}
+
+    <div class="enlace">
+        <a href="{{ url_for('menu') }}">← Volver al menú principal</a>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="menu-principal">
+
+    <h1>🏆 Deportivo Tepalcates</h1>
+
+    <h2>¡Bienvenido, {{ current_user.nombre }}!</h2>
+
+    <p>Selecciona una opción para continuar.</p>
+
+    <div class="opciones-menu">
+
+        <a href="{{ url_for('perfil') }}" class="opcion">
+            <span>👤</span>
+            <h2>Mi perfil</h2>
+            <p>Consulta tus datos personales.</p>
+        </a>
+
+        <a href="{{ url_for('deportes') }}" class="opcion">
+            <span>⚽</span>
+            <h2>Deportes</h2>
+            <p>Conoce nuestras actividades.</p>
+        </a>
+
+        <a href="{{ url_for('comentarios') }}" class="opcion">
+            <span>💬</span>
+            <h2>Comentarios</h2>
+            <p>Deja tu opinión o sugerencia.</p>
+        </a>
+
+        <a href="{{ url_for('contacto') }}" class="opcion">
+            <span>📞</span>
+            <h2>Contacto</h2>
+            <p>Información del deportivo.</p>
+        </a>
+
+        <a href="{{ url_for('acerca') }}" class="opcion">
+            <span>🏟️</span>
+            <h2>Acerca del deportivo</h2>
+            <p>Conoce las instalaciones, áreas y croquis.</p>
+        </a>
+
+        <a href="{{ url_for('prevencion') }}" class="opcion">
+            <span>🛡️</span>
+            <h2>Prevención</h2>
+            <p>Información y apoyo para evitar el consumo de drogas y adicciones.</p>
+        </a>
+        
+        {% if current_user.rol == 'admin' %}
+
+        <a href="{{ url_for('usuarios') }}" class="opcion">
+            <span>🛡️</span>
+            <h2>Administración</h2>
+            <p>Gestiona y consulta los usuarios registrados.</p>
+        </a>
+
+        <a href="{{ url_for('admin_crear_usuario') }}" class="opcion">
+            <span>➕</span>
+            <h2>Crear cuenta</h2>
+            <p>Registra nuevos usuarios o administradores.</p>
+        </a>
+
+        {% endif %}
+
+    </div>
+
+    <a href="{{ url_for('logout') }}"
+       class="boton"
+       onclick="return confirm('¿Estás seguro de que deseas cerrar tu sesión?');">
+        Cerrar sesión
+    </a>
+
+</div>
+
+{% endblock %}

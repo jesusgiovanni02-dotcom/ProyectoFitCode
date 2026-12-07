@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="contenedor admin-usuarios-vista">
+
+    <h1>Panel de administración</h1>
+
+    <p style="text-align: center;">Usuarios registrados en el Deportivo Tepalcates.</p>
+
+    <div style="text-align: center; margin-bottom: 20px;">
+        <a href="{{ url_for('admin_crear_usuario') }}" class="boton">
+            ➕ Crear usuario o administrador
+        </a>
+    </div>
+
+    {% for usuario in usuarios %}
+
+    <div class="tarjeta">
+
+        {% if usuario.foto %}
+
+        <img
+            src="{{ url_for('static', filename='uploads/perfiles/' + usuario.foto) }}"
+            class="foto-perfil"
+            alt="Foto de {{ usuario.nombre }}"
+        >
+
+        {% else %}
+
+        <div class="sin-foto">👤</div>
+
+        {% endif %}
+
+        <h3>
+            {{ usuario.nombre }}
+            {% if usuario.rol == 'admin' %}
+                <span class="badge-admin">🛡️ Admin</span>
+            {% endif %}
+        </h3>
+
+        <p>{{ usuario.correo }}</p>
+
+        <p>Deporte: {{ usuario.deporte }}</p>
+
+        <a href="{{ url_for('ver_usuario', user_id=usuario.id) }}"
+           class="boton">
+            Ver perfil
+        </a>
+
+    </div>
+
+    {% else %}
+
+    <p>No hay usuarios registrados.</p>
+
+    {% endfor %}
+
+    <div style="text-align: center;">
+        <a href="{{ url_for('menu') }}" class="boton secundario">
+            Regresar al menú
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

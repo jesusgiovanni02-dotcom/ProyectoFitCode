@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="contenedor acerca-vista">
+
+    <h1>🏟️ Acerca del Deportivo Tepalcates</h1>
+
+    <p class="subtitulo-acerca">
+        Espacio deportivo y comunitario vinculado al Instituto Municipal de Cultura Física y Deporte de Chimalhuacán (IMCUFIDECH), impulsando la activación física, la formación deportiva y el desarrollo de atletas.
+    </p>
+
+    <div class="seccion-acerca">
+        <h2>Nuestra misión</h2>
+        <p>
+            Ofrecer instalaciones, áreas de entrenamiento y disciplinas accesibles para niñas, niños, jóvenes y adultos, fomentando la salud, la disciplina, el trabajo en equipo y la sana convivencia.
+        </p>
+    </div>
+
+    <div class="seccion-acerca">
+        <h2>Nuestras instalaciones y espacios</h2>
+        <p>
+            Conoce las áreas deportivas, de servicios y el croquis general del complejo:
+        </p>
+
+        <div class="galeria-acerca">
+
+            <div class="tarjeta-galeria">
+                <img src="{{ url_for('static', filename='img/acerca_imbufidech.jpg') }}" alt="Fachada IMCUFIDECH">
+                <div class="info-galeria">
+                    <h3>IMCUFIDECH y accesos</h3>
+                    <p>Edificio administrativo y de atención institucional del deportivo.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-galeria">
+                <img src="{{ url_for('static', filename='img/acerca_estadio.jpg') }}" alt="Estadio El Tepalcate">
+                <div class="info-galeria">
+                    <h3>Estadio El Tepalcate</h3>
+                    <p>Cancha principal y pista para entrenamientos, atletismo y encuentros deportivos.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-galeria">
+                <img src="{{ url_for('static', filename='img/acerca_Alberca_y_fosa_de_clavados.jpg') }}" alt="Alberca y fosa de clavados">
+                <div class="info-galeria">
+                    <h3>Alberca y zona acuática</h3>
+                    <p>Carriles de natación y fosa de clavados en instalación techada.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-galeria">
+                <img src="{{ url_for('static', filename='img/acerca_Cancha_techada.jpg') }}" alt="Cancha techada">
+                <div class="info-galeria">
+                    <h3>Cancha techada</h3>
+                    <p>Espacio cubierto con duela y tableros para básquetbol y prácticas bajo techo.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-galeria">
+                <img src="{{ url_for('static', filename='img/acerca_polivalente.jpg') }}" alt="Gimnasio Polivalente">
+                <div class="info-galeria">
+                    <h3>Gimnasio Polivalente</h3>
+                    <p>Instalación techada multiusos para diversas disciplinas y actividades.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-galeria">
+                <img src="{{ url_for('static', filename='img/acerca_artes_marciales.jpg') }}" alt="Área de artes marciales">
+                <div class="info-galeria">
+                    <h3>Artes marciales y Wushu</h3>
+                    <p>Tatami y área de entrenamiento técnico, disciplina y formación competitiva.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-galeria">
+                <img src="{{ url_for('static', filename='img/acerca_box_sacos.jpg') }}" alt="Área de boxeo y costales">
+                <div class="info-galeria">
+                    <h3>Área de boxeo</h3>
+                    <p>Ring, costales y zona de acondicionamiento físico para la práctica del boxeo.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-galeria">
+                <img src="{{ url_for('static', filename='img/acerca_gimnasia.jpg') }}" alt="Área de gimnasia">
+                <div class="info-galeria">
+                    <h3>Área de gimnasia</h3>
+                    <p>Zona equipada con colchonetas y aparatos para desarrollo motriz y acrobático.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-galeria">
+                <img src="{{ url_for('static', filename='img/acerca_campo_exterior.jpg') }}" alt="Campo exterior">
+                <div class="info-galeria">
+                    <h3>Campo exterior</h3>
+                    <p>Área abierta con porterías y espacios adicionales para entrenamiento.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-galeria">
+                <img src="{{ url_for('static', filename='img/acerca_Consultorio_médico.jpg') }}" alt="Consultorio médico">
+                <div class="info-galeria">
+                    <h3>Consultorio médico</h3>
+                    <p>Atención y orientación médica (lunes a viernes de 8:00 a 15:00 h y sábados de 8:00 a 13:00 h; certificado médico y requisitos de ingreso).</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="seccion-acerca">
+        <h2>Croquis del Deportivo Tepalcates</h2>
+        <p>
+            Ubica los accesos, el campo de fútbol, la pista de atletismo, las gradas, el frontón, las canchas y el gimnasio techado.
+        </p>
+        <div class="croquis-contenedor">
+            <img src="{{ url_for('static', filename='img/acerca_Croquis_del_Deportivo_Tepalcates.jpg') }}" alt="Croquis del Deportivo Tepalcates">
+        </div>
+    </div>
+
+    <div class="botones-acerca">
+        <a href="{{ url_for('deportes') }}" class="boton">Explorar deportes</a>
+        <a href="{{ url_for('contacto') }}" class="boton secundario">Ubicación y contacto</a>
+        <a href="{{ url_for('inicio') }}" class="boton secundario">Volver al inicio</a>
+    </div>
+
+</div>
+
+{% endblock %}

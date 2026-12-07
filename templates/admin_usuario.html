@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="contenedor perfil">
+
+    <h1>Perfil del usuario</h1>
+
+    {% if usuario.foto %}
+
+    <img
+        src="{{ url_for('static', filename='uploads/perfiles/' + usuario.foto) }}"
+        class="foto-perfil"
+        alt="Fotografía del usuario"
+    >
+
+    {% else %}
+
+    <div class="sin-foto">👤</div>
+
+    {% endif %}
+
+    <h2>{{ usuario.nombre }}</h2>
+
+    <p><strong>Correo:</strong> {{ usuario.correo }}</p>
+
+    <p><strong>Edad:</strong> {{ usuario.edad }} años</p>
+
+    <p><strong>Peso:</strong> {{ usuario.peso }} kg</p>
+
+    <p><strong>Altura:</strong> {{ usuario.altura }} cm</p>
+
+    <p><strong>Deporte:</strong> {{ usuario.deporte }}</p>
+
+    <p><strong>Rol:</strong> {{ usuario.rol }}</p>
+
+    <a href="{{ url_for('usuarios') }}" class="boton">
+        Regresar a usuarios
+    </a>
+
+</div>
+
+{% endblock %}

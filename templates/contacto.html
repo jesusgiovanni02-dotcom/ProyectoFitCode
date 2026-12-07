@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="contenedor contenedor-contacto">
+
+    <h1>📍 Ubicaciones y Contacto</h1>
+
+    <p style="text-align: center;">Deportivo Tepalcates — Ven y conoce nuestras instalaciones deportivas.</p>
+    <p style="text-align: center;"><strong>Horario:</strong> Lunes a viernes</p>
+
+    <div class="seccion-contacto">
+        <h2 class="titulo-seccion-contacto">🏟️ Ubicaciones</h2>
+
+        <div class="grid-ubicaciones">
+            <div class="tarjeta tarjeta-ubicacion">
+                <h3>Unidad Deportiva El Tepalcate</h3>
+                <p>C. Cojietito s/n, Nueva Tepalcates, C.P. 56335 Chimalhuacán.</p>
+            </div>
+
+            <div class="tarjeta tarjeta-ubicacion">
+                <h3>Unidad Deportiva El Chimalhuache</h3>
+                <p>Camino a La Pista s/n, Xochiaca parte alta, Chimalhuacán.</p>
+            </div>
+
+            <div class="tarjeta tarjeta-ubicacion">
+                <h3>Unidad Deportiva La Laguna</h3>
+                <p>C. Manzanillo s/n, Comunal San Agustín, C.P. 56343, Chimalhuacán.</p>
+            </div>
+
+            <div class="tarjeta tarjeta-ubicacion">
+                <h3>Frontón El Trinquete</h3>
+                <p>Av. Corregidora, San Pedro s/n, C.P. 56334 Chimalhuacán.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="seccion-contacto">
+        <h2 class="titulo-seccion-contacto">📞 Contacto</h2>
+        <div class="tarjeta tarjeta-telefono">
+            <p class="nota-contacto">
+                Para mayor información, duda o aclaración comunicarse al siguiente número:
+            </p>
+            <a href="tel:5592963746" class="numero-contacto">📱 55 9296 3746</a>
+        </div>
+    </div>
+
+    <div class="seccion-contacto">
+        <h2 class="titulo-seccion-contacto">🌐 Redes Sociales</h2>
+        <div class="grid-redes">
+            <a href="https://www.facebook.com/imcufidech"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="tarjeta red-item red-enlace">
+                <span>📘</span>
+                <h3>Facebook</h3>
+                <p>imcufidech</p>
+            </a>
+
+            <a href="https://www.instagram.com/imcufidech/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="tarjeta red-item red-enlace">
+                <span>📸</span>
+                <h3>Instagram</h3>
+                <p>@imcufidech</p>
+            </a>
+
+            <a href="https://www.tiktok.com/@imcufidech"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="tarjeta red-item red-enlace">
+                <span>🎵</span>
+                <h3>TikTok</h3>
+                <p>@imcufidech</p>
+            </a>
+
+            <a href="https://www.youtube.com/@imcufidech"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="tarjeta red-item red-enlace">
+                <span>▶️</span>
+                <h3>YouTube</h3>
+                <p>@imcufidech</p>
+            </a>
+        </div>
+    </div>
+
+    <div style="text-align: center;">
+        <a href="{{ url_for('menu') }}" class="boton">
+            Regresar al inicio
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

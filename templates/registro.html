@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="contenedor">
+
+    <h1>Registro de usuario</h1>
+    <p>Completa tus datos para formar parte del deportivo.</p>
+
+    <form action="{{ url_for('registro') }}"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <label>Nombre completo</label>
+        <input type="text" name="nombre" required>
+
+        <label>Correo electrónico</label>
+        <input type="email" name="correo" required>
+
+        <label>Contraseña</label>
+        <input type="password" name="password"
+               minlength="8" required>
+
+        <label>Confirmar contraseña</label>
+        <input type="password" name="confirmar"
+               minlength="8" required>
+
+        <label>Edad</label>
+        <input type="number" name="edad" min="1" max="120" required>
+
+        <label>Peso (kg)</label>
+        <input type="number" name="peso" step="0.1" min="0.1" required>
+
+        <label>Altura (cm)</label>
+        <input type="number" name="altura" step="0.1" min="0.1" required>
+
+        <label>Deporte que deseas practicar</label>
+
+        <select name="deporte" required>
+            <option value="">Selecciona un deporte</option>
+
+            {% for deporte in deportes %}
+                <option value="{{ deporte }}">
+                    {{ deporte }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+        <label>Fotografía de perfil (opcional)</label>
+
+        <input type="file"
+               name="foto"
+               accept=".jpg,.jpeg,.png,.webp">
+
+        <label for="clave_admin">Clave de administrador (opcional)</label>
+        <input type="password"
+               id="clave_admin"
+               name="clave_admin"
+               placeholder="Déjalo vacío si eres usuario normal">
+
+        <label class="checkbox-terminos">
+            <input type="checkbox" name="acepto_terminos" required>
+            <span>
+                Acepto los <a href="{{ url_for('terminos') }}" target="_blank">Términos y Condiciones</a> del Deportivo Tepalcates.
+            </span>
+        </label>
+
+        <button type="submit">Registrarme</button>
+
+    </form>
+
+    <p class="enlace">
+        ¿Ya tienes cuenta?
+        <a href="{{ url_for('login') }}">Inicia sesión</a>
+    </p>
+
+</div>
+
+{% endblock %}

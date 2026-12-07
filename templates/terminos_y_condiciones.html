@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="contenedor contenedor-legal">
+    <h1>📜 Términos y Condiciones</h1>
+    <p class="subtitulo-legal">Deportivo Tepalcates · Plataforma y Espacios Deportivos · Actualización: diciembre de 2026</p>
+
+    <div class="seccion-legal">
+        <h2>1. Aceptación y alcance</h2>
+        <p>
+            Al acceder, registrarte, iniciar sesión o utilizar los servicios digitales y presenciales del
+            <strong>Deportivo Tepalcates</strong>, aceptas plenamente estos Términos y Condiciones, así como los
+            lineamientos operativos, horarios y reglamentos específicos de cada disciplina deportiva.
+        </p>
+        <p>
+            Si no estás de acuerdo con alguna disposición aquí establecida, te pedimos abstenerte de utilizar la
+            plataforma o inscribirte en las actividades.
+        </p>
+    </div>
+
+    <div class="seccion-legal">
+        <h2>2. Registro de cuenta y veracidad de datos</h2>
+        <ul>
+            <li>Para crear una cuenta deberás proporcionar información real, precisa y actualizada, incluyendo nombre completo, correo electrónico, edad, peso, altura y disciplina de interés.</li>
+            <li>Los datos físicos (edad, peso y altura) se emplean como referencia para la organización y seguimiento deportivo dentro del centro.</li>
+            <li>Es tu responsabilidad elegir una contraseña segura (mínimo 8 caracteres) y resguardar tus credenciales de acceso; cualquier actividad realizada desde tu cuenta se atribuirá a la misma.</li>
+            <li>Las cuentas con rol de <strong>administrador</strong> están destinadas exclusivamente a personal autorizado y requieren validación interna.</li>
+        </ul>
+    </div>
+
+    <div class="seccion-legal">
+        <h2>3. Inscripción a disciplinas y salud física</h2>
+        <ul>
+            <li>Al inscribirte en una disciplina desde la sección de deportes, se registra tu participación en la actividad correspondiente y se actualiza tu perfil dentro de la plataforma.</li>
+            <li>El cupo, los horarios y la disponibilidad de entrenadores o espacios pueden variar según la demanda, el calendario de actividades o el mantenimiento de las áreas.</li>
+            <li>Declaras contar con condiciones físicas adecuadas para realizar actividad deportiva y asumir la responsabilidad de consultar previamente con un profesional de la salud si presentas molestias, lesiones o condiciones médicas particulares.</li>
+            <li>Debes acatar las indicaciones de seguridad, calentamiento y uso de equipo que indiquen los instructores y coordinadores.</li>
+        </ul>
+    </div>
+
+    <div class="seccion-legal">
+        <h2>4. Uso de instalaciones y conducta deportiva</h2>
+        <ul>
+            <li>Las áreas deportivas, canchas, albercas, gimnasios, sanitarios y zonas comunes son para uso recreativo, formativo y deportivo respetuoso.</li>
+            <li>Queda prohibido dañar mobiliario o equipo, introducir sustancias prohibidas o realizar actos que pongan en riesgo la integridad de otros usuarios o del personal.</li>
+            <li>Se espera un trato respetuoso hacia entrenadores, compañeros, visitantes y personal administrativo en todo momento.</li>
+        </ul>
+    </div>
+
+    <div class="seccion-legal">
+        <h2>5. Apartado de comentarios y participación comunitaria</h2>
+        <ul>
+            <li>Los comentarios publicados por los usuarios son responsabilidad de quien los escribe y deben mantenerse dentro del respeto y la temática deportiva o comunitaria.</li>
+            <li>No se permiten insultos, amenazas, acoso, discriminación, spam, enlaces maliciosos ni información falsa.</li>
+            <li>La administración del Deportivo Tepalcates se reserva el derecho de editar, ocultar o eliminar comentarios que infrinjan estas reglas sin previo aviso.</li>
+        </ul>
+    </div>
+
+    <div class="seccion-legal">
+        <h2>6. Protección de datos y fotografía de perfil</h2>
+        <ul>
+            <li>La información de tu cuenta y la fotografía de perfil (en caso de subir una) se utilizan para identificar tu perfil, gestionar inscripciones y administrar el servicio.</li>
+            <li>No subas imágenes ofensivas, con derechos restringidos o que comprometan la privacidad de terceros.</li>
+            <li>Se aplican medidas razonables de resguardo dentro de la plataforma, aunque ningún sistema conectado a red está libre de riesgos técnicos.</li>
+        </ul>
+    </div>
+
+    <div class="seccion-legal">
+        <h2>7. Disponibilidad del servicio y modificaciones</h2>
+        <p>
+            El Deportivo Tepalcates puede realizar pausas técnicas, actualizaciones de sistema o ajustes en sus
+            programas deportivos para mejorar el funcionamiento general. Asimismo, estos Términos y Condiciones
+            pueden modificarse periódicamente; la versión vigente será la publicada en esta página.
+        </p>
+    </div>
+
+    <div class="seccion-legal">
+        <h2>8. Contacto y aclaraciones</h2>
+        <p>
+            Si tienes dudas sobre tu cuenta, tus inscripciones o el funcionamiento del deportivo, puedes acudir a
+            la administración o comunicarte a través de la sección de contacto oficial.
+        </p>
+    </div>
+
+    <div class="botones-legal">
+        <a href="{{ url_for('registro') }}" class="boton">Ir al registro</a>
+        <a href="{{ url_for('deportes') }}" class="boton">Ver deportes</a>
+        <a href="{{ url_for('contacto') }}" class="boton secundario">Contacto</a>
+        <a href="{{ url_for('inicio') }}" class="boton secundario">Inicio</a>
+    </div>
+</div>
+
+{% endblock %}

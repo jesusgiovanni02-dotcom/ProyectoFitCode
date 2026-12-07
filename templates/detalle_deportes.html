@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="contenedor-detalle">
+
+    <div class="detalle-deporte">
+
+        <h1>{{ nombre|capitalize }}</h1>
+
+        <h2>Deportivo Tepalcates</h2>
+
+        <div class="imagen-deporte">
+            {% set dep = nombre|lower %}
+            {% if dep == 'futbol' %}
+                ⚽
+            {% elif dep == 'basquetbol' or dep == 'básquetbol' %}
+                🏀
+            {% elif dep == 'voleibol' %}
+                🏐
+            {% elif dep == 'box' %}
+                🥊
+            {% elif dep == 'gimnasia' %}
+                🤸
+            {% elif dep == 'atletismo' %}
+                🏃
+            {% elif dep == 'taekwondo' %}
+                🥋
+            {% elif dep == 'tocho bandera' or dep == 'tocho-bandera' %}
+                🏈
+            {% elif dep == 'karate' %}
+                🥋
+            {% elif dep == 'lima lama' or dep == 'lima-lama' %}
+                🥋
+            {% elif dep == 'cachibol' %}
+                🏐
+            {% elif dep == 'natacion' or dep == 'natación' %}
+                🏊
+            {% elif dep == 'natacion artistica' or dep == 'natación artística' %}
+                🧜‍♀️
+            {% elif dep == 'buceo' %}
+                🤽
+            {% elif dep == 'sanda' or dep == 'wushu' or dep == 'taichi' %}
+                🧘
+            {% elif dep == 'deporte adaptado' %}
+                ♿
+            {% else %}
+                🏆
+            {% endif %}
+        </div>
+
+        <p class="bienvenida">
+            Bienvenido a la sección de {{ nombre|replace('-', ' ')|capitalize }}.
+        </p>
+
+        <p class="descripcion">
+            En el Deportivo Tepalcates te ofrecemos un espacio para
+            practicar deporte, desarrollar tus habilidades, mejorar
+            tu condición física y convivir con otras personas.
+        </p>
+
+        <div class="beneficios">
+            <h3>Beneficios de practicar este deporte</h3>
+
+            <ul>
+                <li>Mejora tu condición física.</li>
+                <li>Desarrolla fuerza, resistencia y coordinación.</li>
+                <li>Fomenta la disciplina y el trabajo en equipo.</li>
+                <li>Promueve una vida saludable.</li>
+                <li>Ayuda a prevenir las adicciones mediante actividades deportivas.</li>
+            </ul>
+        </div>
+
+        <div class="botones-detalle">
+
+            {% if current_user.is_authenticated %}
+                {% if ya_inscrito %}
+                    <button type="button" class="btn-inscrito" disabled>
+                        ✅ Ya inscrito en {{ nombre }}
+                    </button>
+                    <form action="{{ url_for('cancelar_inscripcion', nombre=nombre) }}"
+                          method="POST"
+                          class="form-inscribirse">
+                        <button type="submit"
+                                class="btn-cancelar-inscripcion"
+                                onclick="return confirm('¿Seguro que deseas cancelar tu inscripción en {{ nombre }}?');">
+                            Cancelar suscripción
+                        </button>
+                    </form>
+                    <a href="{{ url_for('perfil') }}" class="btn-inscribirse">
+                        Ver en mi perfil
+                    </a>
+                {% else %}
+                    <form action="{{ url_for('inscribir_deporte', nombre=nombre) }}"
+                          method="POST"
+                          class="form-inscribirse">
+                        <button type="submit" class="btn-inscribirse">
+                            Inscribirme
+                        </button>
+                    </form>
+                {% endif %}
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn-inscribirse">
+                    Inicia sesión para inscribirte
+                </a>
+            {% endif %}
+
+            <a href="{{ url_for('deportes') }}" class="btn-regresar">
+                ← Regresar a deportes
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

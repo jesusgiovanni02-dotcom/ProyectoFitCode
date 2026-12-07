@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="contenedor admin-crear-vista">
+    <h1>🛡️ Crear Cuenta</h1>
+    <p style="text-align: center;">Registra un nuevo usuario o administrador en el sistema.</p>
+
+    <form method="POST" action="{{ url_for('admin_crear_usuario') }}" enctype="multipart/form-data">
+
+        <label for="rol">Tipo de cuenta (Rol):</label>
+        <select id="rol" name="rol" required>
+            <option value="usuario">👤 Usuario estándar</option>
+            <option value="admin">🛡️ Administrador</option>
+        </select>
+
+        <label for="nombre">Nombre completo:</label>
+        <input type="text" id="nombre" name="nombre" required>
+
+        <label for="correo">Correo electrónico:</label>
+        <input type="email" id="correo" name="correo" required>
+
+        <label for="password">Contraseña (mínimo 8 caracteres):</label>
+        <input type="password" id="password" name="password" minlength="8" required>
+
+        <label for="confirmar">Confirmar contraseña:</label>
+        <input type="password" id="confirmar" name="confirmar" minlength="8" required>
+
+        <label for="edad">Edad:</label>
+        <input type="number" id="edad" name="edad" min="1" max="120" required>
+
+        <label for="peso">Peso (kg):</label>
+        <input type="number" id="peso" name="peso" step="0.1" min="1" required>
+
+        <label for="altura">Altura (m):</label>
+        <input type="number" id="altura" name="altura" step="0.01" min="0.5" placeholder="Ej. 1.75" required>
+
+        <label for="deporte">Deporte principal:</label>
+        <select id="deporte" name="deporte" required>
+            <option value="" disabled selected>Selecciona un deporte</option>
+            {% for d in deportes %}
+                <option value="{{ d }}">{{ d }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="foto">Foto de perfil (opcional):</label>
+        <input type="file" id="foto" name="foto" accept=".jpg,.jpeg,.png,.webp">
+
+        <button type="submit">Crear cuenta</button>
+    </form>
+
+    <div class="enlace">
+        <a href="{{ url_for('usuarios') }}">← Volver a la lista de usuarios</a>
+    </div>
+</div>
+
+{% endblock %}

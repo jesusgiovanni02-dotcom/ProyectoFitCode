@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="contenedor login-vista">
+
+    <h1>Iniciar sesión</h1>
+
+    <p>Ingresa tus datos para acceder a tu cuenta.</p>
+
+    <form method="POST">
+
+        <label>Correo electrónico</label>
+        <input type="email" name="correo" required>
+
+        <label>Contraseña</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Entrar</button>
+
+    </form>
+
+    <p class="enlace">
+        ¿No tienes cuenta?
+        <a href="{{ url_for('registro') }}">Regístrate aquí</a>
+    </p>
+
+</div>
+
+{% endblock %}
