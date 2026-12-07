@@ -6,13 +6,13 @@
 
     <div class="detalle-deporte">
 
-        <h1>{{ nombre|capitalize }}</h1>
+        <h1>{{ nombre }}</h1>
 
         <h2>Deportivo Tepalcates</h2>
 
         <div class="imagen-deporte">
-            {% set dep = nombre|lower %}
-            {% if dep == 'futbol' %}
+            {% set dep = nombre|lower|trim %}
+            {% if dep == 'futbol' or dep == 'fútbol' %}
                 ⚽
             {% elif dep == 'basquetbol' or dep == 'básquetbol' %}
                 🏀
@@ -20,7 +20,7 @@
                 🏐
             {% elif dep == 'box' %}
                 🥊
-            {% elif dep == 'gimnasia' %}
+            {% elif dep == 'gimnasia' or dep == 'gimnasia artística' or dep == 'gimnasia artistica' %}
                 🤸
             {% elif dep == 'atletismo' %}
                 🏃
@@ -30,35 +30,39 @@
                 🏈
             {% elif dep == 'karate' %}
                 🥋
-            {% elif dep == 'lima lama' or dep == 'lima-lama' %}
+            {% elif dep == 'judo' %}
                 🥋
+            {% elif dep == 'sanda' %}
+                🥊
+            {% elif dep == 'lima lama' or dep == 'lima-lama' or dep == 'lima lama / kick boxing' %}
+                🥊
+            {% elif dep == 'luchas asociadas' %}
+                🤼
             {% elif dep == 'cachibol' %}
                 🏐
-            {% elif dep == 'natacion' or dep == 'natación' %}
+            {% elif dep == 'natacion' or dep == 'natación' or dep == 'natación convencional' or dep == 'natacion convencional' %}
                 🏊
             {% elif dep == 'natacion artistica' or dep == 'natación artística' %}
                 🧜‍♀️
-            {% elif dep == 'buceo' %}
+            {% elif dep == 'matronatación' or dep == 'matronatacion' %}
+                👶
+            {% elif dep == 'water polo' or dep == 'waterpolo' or dep == 'buceo' %}
                 🤽
-            {% elif dep == 'Gimnasia artística' %}
-                🤸
-            {% elif dep == 'Básquetbol en silla de ruedas' %}
+            {% elif dep == 'basquetboll en silla de ruedas' or dep == 'básquetbol en silla de ruedas' or dep == 'deporte adaptado' %}
                 ♿
-            {% elif dep == 'Baile fitness' %}
+            {% elif dep == 'baile fitness' %}
                 💃
-            {% elif dep == 'Taichi / Wushu' %}
+            {% elif dep == 'taichi/wushu' or dep == 'taichi / wushu' or dep == 'taichi' or dep == 'wushu' %}
                 🧘
-            {% elif dep == ' Lima lama / Kick boxing' %}
-                🥊
-            {% elif dep == 'deporte adaptado' %}
-                ♿
+            {% elif dep == 'pelota vasca (frontón)' or dep == 'pelota vasca' %}
+                🥎
             {% else %}
                 🏆
             {% endif %}
         </div>
 
         <p class="bienvenida">
-            Bienvenido a la sección de {{ nombre|replace('-', ' ')|capitalize }}.
+            Bienvenido a la sección de {{ nombre|replace('-', ' ') }}.
         </p>
 
         <p class="descripcion">
